@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Ayhrlla ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('fundo.jpg') no-repeat center center/cover;
+      overflow: hidden;
+      transition: 1s;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      max-width: 400px;
+      margin: 100px auto;
+      transition: 1s;
+    }
+
+    h1 { color: #ff4b5c; }
+
+    #texto {
+      font-size: 18px;
+      color: #333;
+      min-height: 150px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #ff4b5c;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #final {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff4b5c;
+      font-weight: bold;
+    }
+
+    #final button {
+      margin: 10px;
+      position: relative;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+
+    .explosion {
+      position: fixed;
+      font-size: 20px;
+      animation: explode 1s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes explode {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎶 Música (YouTube) -->
+  <iframe id="player" src="" allow="autoplay" style="display:none;"></iframe>
+
+  <div class="card">
+    <h1>Para Ayhrlla ❤️</h1>
+
+    <p id="texto"></p>
+
+    <button id="btnStart" onclick="iniciar()">💖 Começar</button>
+
+    <button id="btnSurpresa" onclick="mostrarFinal()" style="display:none;">
+      💌 Surpresa
+    </button>
+
+    <div id="final">
+      💖 Ayhrlla... você me dá uma chance? 💖<br><br>
+
+      <button onclick="respostaSim()">💖 SIM</button>
+      <button id="btnNao" onmouseover="fugir()">😢 NÃO</button>
+    </div>
+  </div>
+
+  <script>
+    var textoCompleto = "Ayhrlla... 💖\n\nEu venho pensando muito em nós...\n\nE quanto mais eu penso, mais eu percebo o quanto você é especial pra mim.\n\nEu sei que errei com você, sei que te machuquei, e isso é algo que realmente me dói.\n\nPorque alguém como você merecia carinho, respeito e cuidado... e eu falhei nisso.\n\nMe desculpa, de verdade.\n\nMesmo com tudo isso, o que eu sinto por você continua aqui...\n\nE talvez até mais forte, porque hoje eu sei o quanto você é importante na minha vida.\n\nSe eu tiver uma chance, eu quero fazer diferente.\n\nQuero te tratar como você merece...\n\nCom todo o carinho que existe dentro de mim ❤️";
+
+    var i = 0;
+
+    function escreverTexto() {
+      if (i < textoCompleto.length) {
+        document.getElementById("texto").innerHTML += 
+          textoCompleto.charAt(i) == "\n" ? "<br>" : textoCompleto.charAt(i);
+        i++;
+        setTimeout(escreverTexto, 40);
+      } else {
+        document.getElementById("btnSurpresa").style.display = "inline-block";
+      }
+    }
+
+    function iniciar() {
+      document.getElementById("player").src =
+        "https://www.youtube.com/embed/UWLnX4KLMYs?autoplay=1&loop=1&playlist=UWLnX4KLMYs";
+
+      escreverTexto();
+      document.getElementById("btnStart").style.display = "none";
+
+      setInterval(criarCoracao, 300);
+    }
+
+    function mostrarFinal() {
+      document.getElementById("final").style.display = "block";
+      explosao();
+    }
+
+    function respostaSim() {
+      document.body.style.background =
+        "linear-gradient(to right, #ff758c, #ff7eb3)";
+
+      document.querySelector(".card").innerHTML = `
+        <h1 style="color:#ff4b5c;">❤️ Obrigado ❤️</h1>
+
+        <img src="foto.jpg" style="
+          width: 100%;
+          max-width: 300px;
+          border-radius: 15px;
+          margin: 15px 0;
+          box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        ">
+
+        <p style="font-size:20px;">
+          Ayhrlla... 💖<br><br>
+          Obrigado por me dar outra chance ❤️<br><br>
+          Eu prometo cuidar de você, te respeitar  
+          e fazer tudo diferente dessa vez.
+        </p>
+      `;
+
+      document.getElementById("player").src =
+        "https://www.youtube.com/embed/UWLnX4KLMYs?autoplay=1&loop=1&playlist=UWLnX4KLMYs";
+
+      explosao();
+    }
+
+    function fugir() {
+      var botao = document.getElementById("btnNao");
+
+      var x = Math.random() * 300 - 150;
+      var y = Math.random() * 300 - 150;
+
+      botao.style.position = "absolute";
+      botao.style.left = x + "px";
+      botao.style.top = y + "px";
+    }
+
+    function criarCoracao() {
+      var heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function explosao() {
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("explosion");
+        heart.innerHTML = "💖";
+
+        let x = (Math.random() - 0.5) * 300 + "px";
+        let y = (Math.random() - 0.5) * 300 + "px";
+
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>
